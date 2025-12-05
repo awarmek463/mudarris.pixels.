@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixels Loyihasi: Maktabda Motivatsiya Tizimi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ==================================== */
+        /* === CSS KODI (style.css) === */
+        /* ==================================== */
+
+        :root {
+            --primary-color: #007bff; /* Moviy */
+            --secondary-color: #28a745; /* Yashil */
+            --warning-color: #ffc107; /* Sariq */
+            --danger-color: #dc3545; /* Qizil */
+            --background-color: #f4f7f6;
+            --card-background: white;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            --google-blue: #4285f4;
+            --reward-color: #ff9800; /* To'q Sariq (Do'kon uchun) */
+            --hover-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Login Sahifasi Stillari --- */
+        #loginPage {
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background-color: var(--card-background);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .login-container h2 {
+            margin-bottom: 30px;
+        }
+        
+        .login-container input[type="text"],
+        .login-container input[type="password"],
+        .login-container button:not(.google-btn) {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .google-btn {
+            background-color: var(--google-blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        .google-btn i {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .google-btn:hover {
+            background-color: #357ae8;
+        }
+
+        /* --- Umumiy Stil --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        section {
+            background-color: var(--card-background);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.5s ease;
+        }
+
+        h2, h3, h4 {
+            color: var(--primary-color);
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .pixel-card {
+            background-color: #e9f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .pixel-count {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: var(--secondary-color); 
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Foyda Grid Stillari */
+        .foyda-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .foyda-item {
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #e8f5e9; /* Yengil Yashil */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        .foyda-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        .foyda-item h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 1px solid #c8e6c9;
+            padding-bottom: 10px;
+        }
+
+
+        /* Yangi Baho Qo'shish Formasi Stillari */
+        .grade-form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+        }
+        .grade-input-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .grade-form-container select, 
+        .grade-form-container input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            flex-grow: 1;
+            box-sizing: border-box;
+        }
+        
+        .grade-form-container button {
+            width: 100%;
+            padding: 12px;
+        }
+        
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        .login-container button:not(.google-btn) {
+            background-color: var(--primary-color); 
+        }
+        .login-container button:not(.google-btn):hover {
+            background-color: #0056b3;
+        }
+
+        /* --- Footer va Tablar Stillari --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-top: 30px;
+        }
+        
+        .logout-btn {
+            background-color: var(--danger-color);
+            padding: 8px 15px;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            overflow-x: auto; 
+        }
+
+        .tab-button {
+            flex-grow: 1;
+            background-color: #ddd;
+            color: #333;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 5px 5px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .tab-button.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom: 3px solid var(--warning-color);
+            transform: translateY(0);
+        }
+        
+        .tab-content {
+            padding: 20px;
+            border-radius: 0 10px 10px 10px;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            min-height: 250px;
+        }
+        
+        #gradesTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #gradesTable th, #gradesTable td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        #gradesTable th {
+            background-color: #f2f2f2;
+            color: #555;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        #gradesTable tr:nth-child(even) { background-color: #f9f9f9; }
+        #gradesTable tr:hover { background-color: #f1f1f1; }
+        #gradesTable .grade-5 { color: var(--secondary-color); font-weight: 700; font-size: 1.1em; }
+        #gradesTable .grade-4 { color: var(--primary-color); font-weight: 600; }
+
+        /* --- MUKOFOTLAR DO'KONI STILLARI --- */
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .reward-item {
+            background-color: var(--card-background);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .reward-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .reward-header {
+            background-color: var(--reward-color);
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        .reward-body {
+            padding: 20px;
+        }
+
+        .reward-body p {
+            margin-bottom: 15px;
+            color: #555;
+            min-height: 50px; 
+        }
+
+        .reward-cost {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--danger-color);
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background-color: var(--reward-color);
+            width: 100%;
+            padding: 10px 0;
+            font-size: 1em;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .buy-btn:hover {
+            background-color: #e65100;
+            transform: none;
+        }
+
+        .purchased-item {
+            opacity: 0.6;
+        }
+        .purchased-item .buy-btn {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        .purchased-item .buy-btn:hover {
+            background-color: #6c757d;
+            transform: none;
+        }
+
+
+        /* --- Mobil Responsivlik --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 10px;
+            }
+            header h1 {
+                font-size: 1.8em;
+            }
+            .tabs-container {
+                flex-wrap: wrap; 
+                justify-content: center;
+            }
+            .tab-button {
+                 flex-basis: 48%; 
+                 min-width: unset;
+                 margin-bottom: 5px;
+            }
+            .login-container {
+                padding: 20px;
+            }
+             .rewards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="loginPage">
+        <header>
+            <h1>🌟 PIXELS Loyihasiga Kirish</h1>
+            <p>O'z Pixellaringizni kuzatish uchun kiring.</p>
+        </header>
+        
+        <section id="loginFormSection">
+            <div class="login-container">
+                <h2>O'quvchi Kirishi</h2>
+                
+                <button class="google-btn" disabled>
+                    <i class="fab fa-google"></i> Google orqali kirish (Tizimga kiritilmagan)
+                </button>
+                
+                <p style="margin-bottom: 20px; color: #aaa;">yoki shaxsiy ma'lumotlar bilan</p>
+                
+                <input type="text" id="usernameInput" placeholder="Login (ID/F.I.Sh.)" required>
+                <input type="password" id="passwordInput" placeholder="Parol" required>
+                <button onclick="attemptLogin()">Kirish</button>
+                
+            </div>
+        </section>
+    </div>
+
+    <div id="mainContent" style="display: none;">
+        <header>
+            <h1 id="welcomeMessage"></h1> 
+            <p>A'lo baholar va faollik uchun mukofotlangan kelajak! <button onclick="logout()" class="logout-btn">Chiqish</button></p>
+        </header>
+
+        <main>
+            <div class="tabs-container">
+                <button class="tab-button active" onclick="showTab('tab-umumiy', this)">1. ⚡ Umumiy Tushuncha</button>
+                <button class="tab-button" onclick="showTab('tab-pixels', this)">2. 📊 Mening Pixellarim</button>
+                <button class="tab-button" onclick="showTab('tab-baholar', this)">3. 📝 Baholarim tarixi</button>
+                <button class="tab-button" onclick="showTab('tab-shop', this)">4. 🏆 Mukofotlar Do'koni</button>
+            </div>
+
+            <section id="tab-umumiy" class="tab-content">
+                <h2>⚡ Pixels Loyihasiga Kirish</h2>
+                <p>Pixels – bu maktab oʻquvchilarining intilishi, aʼlo oʻqishi va ijtimoiy faolligini ragʻbatlantirishga qaratilgan zamonaviy motivatsiya tizimidir.</p>
+                
+                <hr>
+
+                <h3>🎁 Pixels Nimalarga Sarflanadi?</h3>
+                <div class="foyda-grid">
+                    <div class="foyda-item">
+                        <h4>O'quv Chegirmasi 💰</h4>
+                        <p>Har bir yig'ilgan 10 Pixels uchun keyingi oy to'loviga 1% chegirma oling (Maks. 10%).</p>
+                    </div>
+                    <div class="foyda-item">
+                        <h4>Maxsus Sovg'alar 🏆</h4>
+                        <p>Oy oxirida qimmatbaho sovg'alar (planshet, sport anjomi) yutish imkoniyati.</p>
+                    </div>
+                    <div class="foyda-item">
+                        <h4>Sayyohlik Imkoniyatlari ✈️</h4>
+                        <p>To'plangan Pixelslar evaziga turli tadbirlarda va sayohatlarda qatnashing.</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h3>📜 Pixels Qoidalari</h3>
+                <ul>
+                    <li>"5" baho uchun: 5 Pixels</li>
+                    <li>"4" baho uchun: 3 Pixels</li>
+                    <li>Barcha pixellarni oy oxirida pulga almashtirish imkoniyati.</li>
+                </ul>
+            </section>
+
+            <section id="tab-pixels" class="tab-content" style="display:none;">
+                <h2>📊 Mening Pixellarim</h2>
+                <div class="pixel-card">
+                    <p>Jami yig'ilgan Pixellar:</p>
+                    <div id="totalPixels" class="pixel-count">0</div>
+                </div>
+
+                <h3>💰 Potensial Chegirmam</h3>
+                <p style="text-align: center; font-size: 1.2em;">
+                    Joriy to'lov uchun chegirma miqdori: 
+                    <span id="discountValue" style="font-weight: bold; color: var(--danger-color);">0%</span>
+                </p>
+
+                <h3 style="margin-top: 40px;">➕ Baho va Pixel qo'shish (Admin bo'limi)</h3>
+                
+                <div class="grade-form-container">
+                    <div class="grade-input-group">
+                        <select id="subjectSelect">
+                            <option value="">Fan tanlang</option>
+                            <option value="Matematika">Matematika</option>
+                            <option value="Ona tili">Ona tili</option>
+                            <option value="Ingliz tili">Ingliz tili</option>
+                            <option value="Fizika">Fizika</option>
+                            <option value="Informatika">Informatika</option>
+                            <option value="Tarix">Tarix</option>
+                            <option value="Boshqa fan">Boshqa fan</option>
+                        </select>
+                        <input type="number" id="gradeInput" placeholder="Baho (4 yoki 5)" min="4" max="5">
+                    </div>
+                    <button onclick="addPixels()">Pixel Qo'shish & Saqlash</button>
+                </div>
+                
+                <p class="sample-info" style="text-align: center; margin-top: 20px;">Diqqat: Ushbu funksiya real tizimda adminlar yoki o'qituvchilar uchun mo'ljallangan.</p>
+            </section>
+
+            <section id="tab-baholar" class="tab-content" style="display:none;">
+                <h2>📝 Mening Oxirgi Baholarim Tarixi</h2>
+                <p class="sample-info">Oxirgi kiritilgan baholaringiz va ular uchun olingan Pixelslar ro'yxati.</p>
+                <table id="gradesTable">
+                    <thead>
+                        <tr>
+                            <th>Sana</th>
+                            <th>Fan/Vazifa</th>
+                            <th>Baho</th>
+                            <th>Olingan Pixels</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            <section id="tab-shop" class="tab-content" style="display:none;">
+                <h2>🏆 Pixels Mukofotlar Do'koni</h2>
+                <p>Yig'ilgan Pixellaringizni ajoyib sovg'alar va imtiyozlarga almashtiring. Tezroq yig'ishga harakat qiling!</p>
+                
+                <div class="pixel-card" style="margin-bottom: 30px; background-color: #fff3e0; border-color: var(--reward-color);">
+                    <p>Sizdagi Pixellar:</p>
+                    <div id="shopPixelCount" class="pixel-count" style="color: var(--reward-color);">0</div>
+                </div>
+
+                <div id="rewardsGrid" class="rewards-grid">
+                    </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Maktab Pixels Loyihasi. Barcha huquqlar himoyalangan.</p>
+        </footer>
+    </div>
+
+    <script>
+        /* ==================================== */
+        /* === JAVASCRIPT KODI - TO'LIQ === */
+        /* ==================================== */
+        
+        // MUKOFOTLAR DO'KONI MA'LUMOTLARI
+        const rewardsData = [
+            { id: 'discount_5', name: '5% Chegirma Kuponi', cost: 50, description: 'Keyingi oy uchun 5% toʻlov chegirmasi.', icon: '💰' },
+            { id: 'cinema_ticket', name: 'Kino Chiptasi', cost: 80, description: 'Bitta doʻstingiz bilan bepul kinoga borish.', icon: '🎫' },
+            { id: 'book_coupon', name: 'Kitob Doʻkoni Kuponi', cost: 120, description: '200 000 soʻmlik kitob doʻkoni kuponi.', icon: '📚' },
+            { id: 'exam_help', name: 'Nazorat Ishida Yordam', cost: 200, description: 'Eng qiyin vazifani bajarishda mentor yordami (1 marta).', icon: '📝' },
+            { id: 'pizza_day', name: 'Sinfga Pizza', cost: 300, description: 'Butun sinf uchun bepul pizza xarid qilish.', icon: '🍕' },
+            { id: 'field_trip', name: 'Muzey Sayohati', cost: 400, description: 'Maktabdan tashqari bir kunlik madaniy sayohat.', icon: '🏰' },
+            { id: 'sport_gear', name: 'Sport Anjomi', cost: 600, description: 'Maxsus sport kiyimi yoki anjom sotib olish uchun vaucher.', icon: '⚽' },
+            { id: 'early_dismissal', name: 'Erta Ketish Huquqi', cost: 1000, description: 'Haftada bir marta oxirgi darsdan qolish huquqi (oyiga 4 marta).', icon: '🏃' },
+        ];
+
+
+        // O'QUVCHI MA'LUMOTLARI
+        const studentsData = {
+            // YANGI QO'SHILGAN FOYDALANUVCHI:
+            "ali_uz": {                  
+                password: "yangi_parol123", 
+                name: "Alisher Valiyev",   
+                pixels: 150,              
+                grades: [
+                    { date: "05.12.2025", subject: "Matematika", grade: 5, pixels: 5 },
+                    { date: "04.12.2025", subject: "Ingliz tili", grade: 4, pixels: 3 },
+                    { date: "03.12.2025", subject: "Tarix", grade: 5, pixels: 5 }
+                ],
+                purchased: ['discount_5'], // Sinov uchun oldindan sotib olingan
+            },
+            /* Boshqa foydalanuvchilarni shu yerga qo'shing. */
+        };
+
+        let currentPixels = 0;
+        const MAX_DISCOUNT_PERCENT = 10;
+        const PIXELS_PER_PERCENT = 10;
+        let loggedInUser = null; 
+
+        // --- Ekran funksiyalari ---
+
+        function showMainContent() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+        }
+
+        function showLoginPage() {
+            document.getElementById('loginPage').style.display = 'flex'; 
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('usernameInput').value = '';
+            document.getElementById('passwordInput').value = '';
+        }
+
+        // --- Tablarni almashtirish funksiyasi ---
+        function showTab(tabId, button) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            document.getElementById(tabId).style.display = 'block';
+
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            if (button) {
+                button.classList.add('active');
+            } else {
+                document.querySelector('.tabs-container .tab-button').classList.add('active');
+            }
+            
+            if (tabId === 'tab-baholar') {
+                renderGradesTable();
+            } else if (tabId === 'tab-shop') { 
+                renderRewardsShop();
+            }
+        }
+
+        // --- Autentifikatsiya funksiyalari ---
+
+        function attemptLogin() {
+            const username = document.getElementById('usernameInput').value.trim();
+            const password = document.getElementById('passwordInput').value.trim();
+            
+            if (studentsData[username] && studentsData[username].password === password) {
+                loggedInUser = username;
+                currentPixels = studentsData[username].pixels;
+                
+                const studentName = studentsData[username].name;
+                document.getElementById('welcomeMessage').textContent = `Assalomu Alaykum, ${studentName}!`;
+                
+                updateDisplay();
+                showMainContent();
+                showTab('tab-umumiy', document.querySelector('.tabs-container .tab-button')); 
+                
+            } else {
+                alert("Noto'g'ri Login yoki Parol kiritildi. Iltimos, qayta urinib ko'ring yoki ma'lumotlar bazasini tekshiring.");
+            }
+        }
+
+        function logout() {
+            if (!loggedInUser) return;
+            
+            // Joriy Pixellarni bazada saqlash
+            studentsData[loggedInUser].pixels = currentPixels;
+            
+            loggedInUser = null;
+            currentPixels = 0;
+            showLoginPage();
+            alert("Tizimdan chiqildi.");
+        }
+
+        // --- Sahifa yuklanganda boshlash ---
+        document.addEventListener('DOMContentLoaded', () => {
+            showLoginPage(); 
+            // Agar studentsData bo'sh bo'lsa, foydalanuvchini ogohlantirish
+            if (Object.keys(studentsData).length === 0) {
+                 alert("DIQQAT: studentsData bazasi bo'sh. Sinov uchun yangi login/parol qo'shing.");
+            }
+        });
+
+        // --- Pixels funksiyalari (Admin bo'limi uchun) ---
+
+        function addPixels() {
+            if (!loggedInUser) {
+                alert("Pixel qo'shish uchun avval tizimga kiring!");
+                return;
+            }
+            
+            const subjectSelect = document.getElementById('subjectSelect');
+            const gradeInput = document.getElementById('gradeInput');
+            
+            const subject = subjectSelect.value;
+            const grade = parseInt(gradeInput.value);
+            let addedPixels = 0;
+
+            if (!subject) {
+                 alert("Iltimos, fanni tanlang.");
+                 return;
+            }
+            if (isNaN(grade) || grade < 4 || grade > 5) {
+                alert("Iltimos, bahoning raqamini (4 yoki 5) kiriting.");
+                return;
+            }
+
+            if (grade === 5) {
+                addedPixels = 5;
+            } else if (grade === 4) {
+                addedPixels = 3;
+            } 
+
+            if (addedPixels > 0) {
+                const newGradeEntry = {
+                    date: new Date().toLocaleDateString('uz-UZ'), 
+                    subject: subject, 
+                    grade: grade,
+                    pixels: addedPixels
+                };
+
+                currentPixels += addedPixels;
+                studentsData[loggedInUser].pixels = currentPixels; 
+                studentsData[loggedInUser].grades.push(newGradeEntry);
+                
+                updateDisplay();
+                subjectSelect.value = ''; 
+                gradeInput.value = ''; 
+                alert(`${addedPixels} Pixel (${subject} fani bo'yicha ${grade}) qo'shildi! Jami: ${currentPixels}`);
+            } 
+        }
+
+        function updateDisplay() {
+            document.getElementById('totalPixels').textContent = currentPixels;
+            
+            if(document.getElementById('shopPixelCount')) {
+                document.getElementById('shopPixelCount').textContent = currentPixels;
+            }
+
+            let discount = Math.floor(currentPixels / PIXELS_PER_PERCENT);
+            
+            if (discount > MAX_DISCOUNT_PERCENT) {
+                discount = MAX_DISCOUNT_PERCENT;
+            }
+
+            document.getElementById('discountValue').textContent = `${discount}%`;
+        }
+        
+        function renderGradesTable() {
+            const tbody = document.querySelector('#gradesTable tbody');
+            tbody.innerHTML = ''; 
+
+            if (!loggedInUser || !studentsData[loggedInUser].grades) return;
+
+            const grades = studentsData[loggedInUser].grades.slice().reverse(); 
+
+            grades.forEach(entry => {
+                const row = tbody.insertRow();
+                row.insertCell().textContent = entry.date;
+                row.insertCell().textContent = entry.subject;
+                
+                const gradeCell = row.insertCell();
+                gradeCell.textContent = entry.grade;
+                gradeCell.classList.add(`grade-${entry.grade}`); 
+                
+                row.insertCell().textContent = `${entry.pixels} Pixels`;
+            });
+
+            if (grades.length === 0) {
+                 const row = tbody.insertRow();
+                 const cell = row.insertCell();
+                 cell.colSpan = 4;
+                 cell.textContent = "Hali hech qanday baho kiritilmagan.";
+                 cell.style.textAlign = 'center';
+                 cell.style.fontStyle = 'italic';
+            }
+        }
+        
+        // --- Mukofotlar Do'koni Funksiyalari ---
+
+        function renderRewardsShop() {
+            const rewardsGrid = document.getElementById('rewardsGrid');
+            rewardsGrid.innerHTML = ''; 
+
+            if (!loggedInUser) return;
+            const purchased = studentsData[loggedInUser].purchased || [];
+            
+            document.getElementById('shopPixelCount').textContent = currentPixels;
+
+
+            rewardsData.forEach(reward => {
+                const isPurchased = purchased.includes(reward.id);
+                const canAfford = currentPixels >= reward.cost;
+
+                const itemClass = isPurchased ? 'reward-item purchased-item' : 'reward-item';
+                
+                const buttonText = isPurchased 
+                    ? '✅ Sotib Olingan' 
+                    : (canAfford ? 'Xarid Qilish' : 'Pixels yetarli emas');
+                
+                const isDisabled = isPurchased || !canAfford;
+
+                const rewardHTML = `
+                    <div class="${itemClass}">
+                        <div class="reward-header">${reward.icon} ${reward.name}</div>
+                        <div class="reward-body">
+                            <p>${reward.description}</p>
+                            <div class="reward-cost">${reward.cost} Pixels</div>
+                            <button class="buy-btn" 
+                                        ${isDisabled ? 'disabled' : ''}
+                                        onclick="buyReward('${reward.id}', ${reward.cost})">
+                                ${buttonText}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                rewardsGrid.insertAdjacentHTML('beforeend', rewardHTML);
+            });
+        }
+
+        function buyReward(rewardId, cost) {
+            if (!loggedInUser) return;
+
+            if (currentPixels < cost) {
+                alert("Xarid qilish uchun Pixels yetarli emas!");
+                return;
+            }
+
+            if (studentsData[loggedInUser].purchased.includes(rewardId)) {
+                alert("Siz bu mukofotni allaqachon sotib olgansiz!");
+                return;
+            }
+
+            const reward = rewardsData.find(r => r.id === rewardId);
+            
+            if (confirm(`${reward.name} mukofotini ${cost} Pixels evaziga sotib olishni xohlaysizmi?`)) {
+                
+                currentPixels -= cost;
+                studentsData[loggedInUser].pixels = currentPixels;
+                
+                // Agar `purchased` massivi mavjud bo'lmasa, uni yaratish
+                if (!studentsData[loggedInUser].purchased) {
+                    studentsData[loggedInUser].purchased = [];
+                }
+                studentsData[loggedInUser].purchased.push(rewardId);
+                
+                updateDisplay();
+                renderRewardsShop();
+
+                alert(`Tabriklaymiz! Siz ${reward.name}ni sotib oldingiz. Tez orada uni olish uchun bog'lanamiz.`);
+            }
+        }
+    </script>
+</body>
+</html>
